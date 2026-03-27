@@ -1,8 +1,8 @@
 package com.salmon.test.framework.helpers.screenshot_helper;
 
 import com.salmon.test.framework.PageObject;
-import cucumber.api.Scenario;
-import cucumber.api.java.After;
+import io.cucumber.java.After;
+import io.cucumber.java.Scenario;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriverException;
@@ -20,22 +20,19 @@ public class ScreenshotHook extends PageObject {
         try {
             Map<String, Object> screenShots = ScreenshotHelper.getScreenShotsForCurrentTest();
             for (Map.Entry<String, Object> screenShot : screenShots.entrySet()) {
-                scenario.write(screenShot.getKey());
-                scenario.embed((byte[]) screenShot.getValue(), "image/png");
+                scenario.attach(((byte[]) screenShot.getValue()), "image/png", screenShot.getKey());
             }
 
             ScreenshotHelper.tidyUpAfterTestRun();
 
             if (scenario.isFailed()) {
-                scenario.write(getWebDriver().getCurrentUrl());
+                scenario.attach(getWebDriver().getCurrentUrl().getBytes(), "text/plain", "Current URL");
                 byte[] screenShot = ((TakesScreenshot) getWebDriver()).getScreenshotAs(OutputType.BYTES);
-                scenario.embed(screenShot, "image/png");
+                scenario.attach(screenShot, "image/png", "Failure Screenshot");
             }
 
-        } catch (WebDriverException wde) {
-            LOG.error(wde.getMessage());
-        } catch (ClassCastException wde) {
-            LOG.error(wde.getMessage());
+        } catch (WebDriverException | ClassCastException wde) {
+            LOG.error("Screenshot capture failed: {}", wde.getMessage());
         } finally {
             getWebDriver().switchTo().defaultContent();
         }

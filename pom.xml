@@ -1,56 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xmlns="http://maven.apache.org/POM/4.0.0"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.akzonobel.test</groupId>
     <artifactId>salmonAutomationFramework</artifactId>
     <version>1.0-SNAPSHOT</version>
 
-    <!-- Test Profiles, define URL for AUT, Browser and Test Suites -->
-
     <profiles>
-        <!-- Development environment @ my local machine -->
         <profile>
             <id>dev</id>
             <activation>
                 <activeByDefault>true</activeByDefault>
             </activation>
             <properties>
-                <!-- Application under test-->
                 <site.url>http://www.lloydspharmacy.com/</site.url>
-                <!-- Service under test-->
                 <api.url>http://www.dulux.com.sg</api.url>
-                <!-- AUT has default desired port-->
                 <site.port></site.port>
-                <!-- AUT has default base path-->
                 <site.basepath></site.basepath>
-                <!--platform to run e.g linux64, mac32, win32, win64-->
                 <platform>win32</platform>
-                <!--Desired browser to run e.g firefox,chrome,iexplore -->
-                <browser>firefox</browser>
-
-                <!--Location of Chrome & IE Drivers installed, normally in your project source code under tools-->
-                <!-- Below is windows example. Linux example  home/dev/src/cucumber_testng_java/tools-->
-                <!-- If set to DEFAULT_PATH, will try to access from default path location -->
-                
-                 <driver.root.dir>C:\dev\cucumber_testng_java\tools</driver.root.dir>
-                 
-
-                 <!--To Run parallel Test suite specify the type of Run Files which can be run in parallel -->
-                <testToRun>**/*ATSuite.class</testToRun>
-
-                <!--Database Params -->
-                <jdbcUrl>jdbc:mysql://localhost:3306/sonar</jdbcUrl>
-                <jdbcDriver>com.mysql.jdbc.Driver</jdbcDriver>
-                <jdbcUser>sonar</jdbcUser>
-                <jdbcPwd>sonar</jdbcPwd>
-
+                <browser>chrome</browser>
+                <driver.root.dir>D:\code-space\IDE\intellij\Titanium-Framework\tools</driver.root.dir>
+                <testToRun>**/*WebATSuite.class</testToRun>
+<!--                <jdbcUrl>jdbc:mysql://localhost:3306/sonar</jdbcUrl>-->
+<!--                <jdbcDriver>com.mysql.cj.jdbc.Driver</jdbcDriver> &lt;!&ndash; updated driver &ndash;&gt;-->
+<!--                <jdbcUser>sonar</jdbcUser>-->
+<!--                <jdbcPwd>sonar</jdbcPwd>-->
             </properties>
         </profile>
 
-        <!-- Single Test -->
         <profile>
             <id>single</id>
             <activation>
@@ -63,25 +43,22 @@
                 <site.basepath></site.basepath>
                 <platform>win32</platform>
                 <browser>firefox</browser>
-                <!--Location of Chrome & IE Drivers installed, normally in your project source code under tools-->
-                <!-- Below is windows example. Linux example  home/dev/src/cucumber_testng_java/tools-->
-                 <driver.root.dir>C:\dev\cucumber_testng_java\tools</driver.root.dir>
+                <driver.root.dir>C:\dev\cucumber_testng_java\tools</driver.root.dir>
                 <testToRun>**/*SingleSuite.class</testToRun>
-                <!--Database Params -->
                 <jdbcUrl>jdbc:mysql://localhost:3306/sonar</jdbcUrl>
-                <jdbcDriver>com.mysql.jdbc.Driver</jdbcDriver>
+                <jdbcDriver>com.mysql.cj.jdbc.Driver</jdbcDriver>
                 <jdbcUser>root</jdbcUser>
                 <jdbcPwd></jdbcPwd>
             </properties>
         </profile>
 
-        <!-- Jenkins environment @ deploy server normally configured on linux-->
         <profile>
             <id>deploy</id>
             <activation>
                 <activeByDefault>false</activeByDefault>
             </activation>
             <properties>
+                <testToRun>**/*ATSuite.class</testToRun>
                 <site.url>http://www.lloydspharmacy.com/</site.url>
                 <api.url>http://www.dulux.com.sg/</api.url>
                 <site.port></site.port>
@@ -90,42 +67,36 @@
                 <browser>firefox</browser>
                 <driver.root.dir>DEFAULT_PATH</driver.root.dir>
                 <testToRun>**/*JenkinsSuite.class</testToRun>
-                <!--Database Params -->
                 <jdbcUrl>jdbc:mysql://localhost:3306/sonar</jdbcUrl>
-                <jdbcDriver>com.mysql.jdbc.Driver</jdbcDriver>
+                <jdbcDriver>com.mysql.cj.jdbc.Driver</jdbcDriver>
                 <jdbcUser>root</jdbcUser>
                 <jdbcPwd></jdbcPwd>
             </properties>
         </profile>
     </profiles>
 
-
-
     <properties>
-        <cucumber.version>1.2.0</cucumber.version>
-        <selenium.version>2.43.1</selenium.version>
-        <junit.version>4.11</junit.version>
-        <slf4jVersion>1.7.7</slf4jVersion>
-        <cucumber-jvm-deps>1.0.3</cucumber-jvm-deps>
-        <picocontainer>2.14.2</picocontainer>
-        <rest-assured>2.3.4</rest-assured>
-        <commons-io>1.3.2</commons-io>
-        <commons-lang>3.3.2</commons-lang>
-        <lombok>1.14.8</lombok>
-        <hamcrest-all>1.3</hamcrest-all>
-        <appium-java-client>2.0.0</appium-java-client>
-        <common-db-utils>1.6</common-db-utils>
-        <maven-surefire-plugin>2.17</maven-surefire-plugin>
-        <mojo-exec-maven-plugin>1.2.1</mojo-exec-maven-plugin>
-        <maven-resource-plugin>2.7</maven-resource-plugin>
-        <maven-compiler-plugin>2.5.1</maven-compiler-plugin>
-        <testng>6.1.1</testng>
+        <cucumber.version>7.26.0</cucumber.version>
+        <selenium.version>4.34.0</selenium.version>
+        <junit.version>4.13.2</junit.version>
+        <slf4jVersion>2.0.7</slf4jVersion>
+        <rest-assured>5.5.5</rest-assured>
+        <commons-io>2.20.0</commons-io>
+        <commons-lang>3.18.0</commons-lang>
+        <lombok>1.18.38</lombok>
+        <hamcrest>3.0</hamcrest>
+        <appium-java-client>9.5.0</appium-java-client>
+        <commons-dbutils>1.8.1</commons-dbutils>
+        <maven-surefire-plugin>3.5.3</maven-surefire-plugin>
+        <mojo-exec-maven-plugin>3.5.1</mojo-exec-maven-plugin>
+        <maven-resources-plugin>3.3.1</maven-resources-plugin>
+        <maven-compiler-plugin>3.14.0</maven-compiler-plugin>
+        <testng>7.11.0</testng>
         <utf-8>UTF-8</utf-8>
-        <joda-time>2.5</joda-time>
-        <java-version>1.7</java-version>
-        <mysql>5.1.6</mysql>
+        <joda-time>2.14.0</joda-time>
+        <java-version>17</java-version>
+        <mysql>9.3.0</mysql>
     </properties>
-
 
     <build>
         <plugins>
@@ -137,8 +108,12 @@
                     <encoding>${utf-8}</encoding>
                     <source>${java-version}</source>
                     <target>${java-version}</target>
+                    <compilerArgs>
+                        <arg>-Xlint:-options</arg>
+                    </compilerArgs>
                 </configuration>
             </plugin>
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
@@ -155,10 +130,8 @@
                             <perCoreThreadCount>true</perCoreThreadCount>
                             <forkCount>4</forkCount>
                             <reuseForks>false</reuseForks>
-                            <argLine>-Duser.language=en</argLine>
-                            <argLine>-Xmx1024m</argLine>
-                            <argLine>-XX:MaxPermSize=256m</argLine>
-                            <argLine>-Dfile.encoding=UTF-8</argLine>
+                            <!-- Consolidated argLine -->
+                            <argLine>-Duser.language=en -Xmx1024m -XX:MaxPermSize=256m -Dfile.encoding=UTF-8</argLine>
                             <useFile>false</useFile>
                             <includes>
                                 <include>${testToRun}</include>
@@ -168,6 +141,7 @@
                     </execution>
                 </executions>
             </plugin>
+
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
@@ -191,55 +165,43 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-resources-plugin</artifactId>
-                <version>${maven-resource-plugin}</version>
+                <version>${maven-resources-plugin}</version>
                 <configuration>
-                    <!-- specify UTF-8, ISO-8859-1 or any other file encoding -->
                     <encoding>${utf-8}</encoding>
-
-                    <resources>
-                        <resource>
-                            <directory>src/main/resources</directory>
-                            <filtering>true</filtering>
-                        </resource>
-                    </resources>
-
                 </configuration>
             </plugin>
-
-
         </plugins>
 
-        <!-- Instructing the resources plugin to filter certain directories -->
         <resources>
             <resource>
                 <directory>src/main/resources</directory>
                 <filtering>true</filtering>
             </resource>
         </resources>
-
-
     </build>
 
-
-    <!-- All the test dependencies should be declared in this section -->
-
     <dependencies>
+        <!-- Rest-assured -->
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>rest-assured</artifactId>
+            <version>${rest-assured}</version>
+            <scope>test</scope>
+        </dependency>
 
         <!-- Cucumber -->
         <dependency>
-            <groupId>info.cukes</groupId>
-            <artifactId>cucumber-jvm-deps</artifactId>
-            <scope>test</scope>
-            <version>${cucumber-jvm-deps}</version>
-        </dependency>
-        <dependency>
-            <groupId>info.cukes</groupId>
+            <groupId>io.cucumber</groupId>
             <artifactId>cucumber-picocontainer</artifactId>
             <version>${cucumber.version}</version>
-            <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>info.cukes</groupId>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-java</artifactId>
+            <version>${cucumber.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.cucumber</groupId>
             <artifactId>cucumber-testng</artifactId>
             <version>${cucumber.version}</version>
             <scope>test</scope>
@@ -250,136 +212,95 @@
                 </exclusion>
             </exclusions>
         </dependency>
-        <!--<dependency>-->
-            <!--<groupId>info.cukes</groupId>-->
-            <!--<artifactId>cucumber-junit</artifactId>-->
-            <!--<version>${cucumber.version}</version>-->
-            <!--<scope>test</scope>-->
-        <!--</dependency>-->
+
+        <!-- Byte Buddy -->
         <dependency>
-            <groupId>org.picocontainer</groupId>
-            <artifactId>picocontainer</artifactId>
-            <version>${picocontainer}</version>
-            <scope>test</scope>
+            <groupId>net.bytebuddy</groupId>
+            <artifactId>byte-buddy</artifactId>
+            <version>1.17.6</version>
         </dependency>
-        <!-- Cucumber -->
-        <!--Selenium Webdriver -->
+
+        <!-- Selenium -->
         <dependency>
             <groupId>org.seleniumhq.selenium</groupId>
-            <artifactId>selenium-chrome-driver</artifactId>
+            <artifactId>selenium-java</artifactId>
             <version>${selenium.version}</version>
-            <scope>test</scope>
         </dependency>
-        <dependency>
-            <groupId>org.seleniumhq.selenium</groupId>
-            <artifactId>selenium-firefox-driver</artifactId>
-            <version>${selenium.version}</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.seleniumhq.selenium</groupId>
-            <artifactId>selenium-server</artifactId>
-            <version>${selenium.version}</version>
-            <scope>test</scope>
-        </dependency>
-        <!--<dependency>-->
-            <!--<groupId>junit</groupId>-->
-            <!--<artifactId>junit-dep</artifactId>-->
-            <!--<version>${junit.version}</version>-->
-            <!--<scope>test</scope>-->
-        <!--</dependency>-->
-        <dependency>
 
-        <groupId>org.testng</groupId>
-        <artifactId>testng</artifactId>
-        <version>${testng}</version>
-    </dependency>
-        <!--Selenium Webdriver -->
-
-        <!-- Api Level Testing -->
+        <!-- TestNG -->
         <dependency>
-            <groupId>com.jayway.restassured</groupId>
-            <artifactId>rest-assured</artifactId>
-            <version>${rest-assured}</version>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>${testng}</version>
         </dependency>
-        <!-- Api Level Testing -->
 
-        <!--Commons-IO contains utility classes, stream implementations, file filter,-->
+        <!-- Commons IO -->
         <dependency>
-            <groupId>org.apache.commons</groupId>
+            <groupId>commons-io</groupId>
             <artifactId>commons-io</artifactId>
             <version>${commons-io}</version>
         </dependency>
-        <!--Commons-IO contains utility classes, stream implementations, file filter,-->
 
-        <!--Commons-lang3   a package of Java utility classes -->
+        <!-- Commons Lang -->
         <dependency>
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-lang3</artifactId>
             <version>${commons-lang}</version>
         </dependency>
-        <!--Commons-lang3   a package of Java utility classes -->
 
-        <!-- Date Time support -->
-        <dependency>
-            <groupId>joda-time</groupId>
-            <artifactId>joda-time</artifactId>
-            <version>${joda-time}</version>
-        </dependency>
-        <!-- Date Time support -->
-
-        <!--Logger -->
+        <!-- SLF4J -->
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-api</artifactId>
             <version>${slf4jVersion}</version>
         </dependency>
-
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-simple</artifactId>
             <version>${slf4jVersion}</version>
         </dependency>
 
-        <!-- lombok for Getter Setters-->
+        <!-- Lombok -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <version>${lombok}</version>
             <scope>provided</scope>
         </dependency>
-        <!--lombok -->
 
-        <!-- matchers -->
+        <!-- Hamcrest -->
         <dependency>
             <groupId>org.hamcrest</groupId>
-            <artifactId>hamcrest-all</artifactId>
-            <version>${hamcrest-all}</version>
+            <artifactId>hamcrest</artifactId>
+            <version>${hamcrest}</version>
         </dependency>
-        <!-- matchers -->
 
-        <!-- appium -->
+        <!-- Appium Java Client -->
         <dependency>
             <groupId>io.appium</groupId>
             <artifactId>java-client</artifactId>
             <version>${appium-java-client}</version>
         </dependency>
-        <!-- appium -->
 
-        <!-- database connectivity-->
+        <!-- Commons DBUtils -->
         <dependency>
             <groupId>commons-dbutils</groupId>
             <artifactId>commons-dbutils</artifactId>
-            <version>${common-db-utils}</version>
+            <version>${commons-dbutils}</version>
         </dependency>
-        <!-- database connectivity-->
 
-        <!--mysql database driver-->
+        <!-- MySQL Connector/J -->
         <dependency>
-            <groupId>mysql</groupId>
-            <artifactId>mysql-connector-java</artifactId>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
             <version>${mysql}</version>
         </dependency>
-        <!--mysql database driver-->
+
+        <!-- Joda-Time -->
+        <dependency>
+            <groupId>joda-time</groupId>
+            <artifactId>joda-time</artifactId>
+            <version>${joda-time}</version>
+        </dependency>
     </dependencies>
 </project>
